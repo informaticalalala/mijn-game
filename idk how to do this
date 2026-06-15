@@ -1,0 +1,90 @@
+import pygame, sys, random
+
+pygame.init()
+scherm = pygame.display.set_mode((800, 600))
+
+# pygame setup
+pygame.init()
+screen = pygame.display.set_mode((800, 600))
+pygame.display.set_caption("Aim")
+clock = pygame.time.Clock()
+dt = 0
+player_pos = pygame.Vector2(screen.get_width() / 2, screen.get_height() / 2)
+balletjeX = (random.random() * 800)
+balletjeY = (random.random() * 600)
+
+# player class
+
+class Coin:
+    def __init__(self):
+        size = 20
+        color = "Green"
+        x = random.random(800)
+        y = random.random(600)
+         # Call the parent class (Sprite) constructor
+        pygame.sprite.Sprite.__init__(self)
+
+       # Create an image of the block, and fill it with a color.
+       # This could also be an image loaded from the disk.
+        self.image = pygame.Surface(size)
+        self.image.fill(color)
+
+       # Fetch the rectangle object that has the dimensions of the image
+       # Update the position of this object by setting the values of rect.x and rect.y
+        self.rect = self.image.get_rect()
+        self.rect.x = x
+        self.rect.y = y
+
+class Coins:
+    def __init__(self):
+        self.coinslist = []
+        # dit moet een sprite group worden in plaats van list
+        
+    def addcoin():
+         self.coinslist.add(Coin())
+    
+    def removecoin(coin):
+         self.coinslist.remove(coin)
+
+    def drawcoins():
+        for i in self.coinslist:
+            pygame.draw.circle(screen, i.color, i.x, i.y , i.size)
+
+mycoins = Coins()
+mycoins.addcoin()
+
+player = Player()
+
+running = True
+while running:
+
+    # limits FPS to 30
+    # dt is delta time in seconds since last frame, used for framerate
+    dt = clock.tick(60) / 1000
+
+    screen.fill("black")
+
+
+    pygame.draw.circle(screen, "white", player_pos, 20)
+
+    Coins.drawcoins()
+
+
+    # flip() the display to put your work on screen
+    pygame.display.flip()
+
+    for event in pygame.event.get():
+           keys = pygame.key.get_pressed()
+    if keys[pygame.K_w]:
+        player_pos.y -= 250 * dt
+    if keys[pygame.K_s]:
+        player_pos.y += 250 * dt
+    if keys[pygame.K_a]:
+        player_pos.x -= 250 * dt
+    if keys[pygame.K_d]:
+        player_pos.x += 250 * dt
+           
+    if event.type == pygame.QUIT:
+            running = False
+            
+pygame.quit()
